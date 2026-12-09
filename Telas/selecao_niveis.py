@@ -1,3 +1,4 @@
+
 import pygame
 import sys
 
@@ -36,7 +37,7 @@ class SelecaoNiveis:
 
         # FUNDO
         self.fundo = pygame.image.load(
-            "imagens/fases.jpg"
+            "imagens/fases.png"
         ).convert()
 
         self.fundo = pygame.transform.scale(
@@ -47,39 +48,18 @@ class SelecaoNiveis:
         # BOTÕES DOS NÍVEIS
         self.botoes = [
 
-            # Primeira linha
+            # PRIMEIRA FASE
             pygame.Rect(
-                100,
-                130,
+                220,
+                180,
                 160,
                 60
             ),
 
+            # SEGUNDA FASE
             pygame.Rect(
-                310,
-                130,
-                160,
-                60
-            ),
-
-            pygame.Rect(
-                520,
-                130,
-                160,
-                60
-            ),
-
-            # Segunda linha
-            pygame.Rect(
-                100,
-                230,
-                160,
-                60
-            ),
-
-            pygame.Rect(
-                310,
-                230,
+                420,
+                180,
                 160,
                 60
             )
@@ -260,7 +240,7 @@ class SelecaoNiveis:
 
                 if evento.type == pygame.MOUSEBUTTONDOWN:
 
-                    # NÍVEIS
+                    # SELEÇÃO DOS NÍVEIS
                     for i, botao in enumerate(
                         self.botoes
                     ):
@@ -279,7 +259,7 @@ class SelecaoNiveis:
 
                                 return self.jogo.loop_jogo()
 
-                    # VOLTAR
+                    # BOTÃO VOLTAR
                     if self.botao_voltar.collidepoint(
                         evento.pos
                     ):
@@ -288,4 +268,4 @@ class SelecaoNiveis:
 
             pygame.display.flip()
 
-            self.jogo.clock.tick(60)
+            self.jogo.clock.tick(60)
